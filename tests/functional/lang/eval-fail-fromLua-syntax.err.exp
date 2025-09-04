@@ -1,0 +1,8 @@
+error:
+       … while calling the 'fromLua' builtin
+         at /pwd/lang/eval-fail-fromLua-syntax.nix:1:1:
+            1| builtins.fromLua ''
+             | ^
+            2|   return { invalid syntax here
+
+       error: while parsing Lua: Lua syntax error: [string "return { invalid syntax here..."]:1: '}' expected near 'syntax'

@@ -79,6 +79,15 @@ configdata_priv.set(
 
 deps_other += toml11
 
+lua = dependency('lua-5.4', required : false)
+if not lua.found()
+  lua = dependency('lua5.4', required : false)
+endif
+if not lua.found()
+  lua = dependency('lua', version : '>= 5.3', required : true)
+endif
+deps_other += lua
+
 config_priv_h = configure_file(
   configuration : configdata_priv,
   output : 'expr-config-private.hh',
@@ -152,6 +161,7 @@ sources = files(
   'get-drvs.cc',
   'json-to-value.cc',
   'lexer-helpers.cc',
+  'lua-to-value.cc',
   'nixexpr.cc',
   'paths.cc',
   'primops.cc',

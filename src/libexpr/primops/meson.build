@@ -8,5 +8,6 @@ sources += files(
   'fetchClosure.cc',
   'fetchMercurial.cc',
   'fetchTree.cc',
+  'fromLua.cc',
   'fromTOML.cc',
 )

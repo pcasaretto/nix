@@ -76,6 +76,8 @@ scope: {
         prevAttrs.postInstall;
   });
 
+  lua = pkgs.lua5_4;
+
   toml11 = pkgs.toml11.overrideAttrs rec {
     version = "4.4.0";
     src = pkgs.fetchFromGitHub {
